@@ -1,0 +1,28 @@
+EXTRACTION NOTES - TDS GA6 "The chart without a CSV"
+
+What the question wants: the exact revenue for every date code shown on an interactive chart,
+as whole-dollar integers, published as report.json together with this file.
+
+Reproducible steps
+
+1. Open the GA6 question at https://exam.sanand.workers.dev/tds-2026-09-ga6, sign in, and use
+   the "Open your chart" link. The chart is only reachable while its window is open.
+2. Note the assignment ID printed on the chart, exactly as shown. It goes into report.json
+   unchanged.
+3. List the date codes on the chart. They are the labels along the axis, in order (D01, D02, ...).
+   Every code on the chart must appear in report.json; a missing or wrong code scores zero.
+4. For each date code, read the revenue value for that point twice, independently:
+   a. from the chart's own label for the point (hover or click the point so the chart prints its
+      value), and
+   b. from the chart's series data in the page - the SVG element for the point, or the data
+      array the chart was drawn from.
+   If the two disagree, the series data is the answer and the point is re-checked before it is
+   written down. Nothing is estimated from pixel positions or from the height of a bar.
+5. Write report.json as {"assignment": "<ID>", "values": {"D01": <int>, ...}} with whole-dollar
+   integers, no separators, no currency symbols.
+6. Commit report.json, README.md and extract.txt together in one commit, then submit the
+   permalink to report.json at that commit (a commit URL, not a branch URL) in the GA6 answer
+   box, press Check, then Save. Retries are allowed while the window is open and the best score
+   counts, so a re-read of a doubtful point is worth doing rather than guessing.
+
+Nothing here publishes a sign-in link, a token, or any student's email address.
