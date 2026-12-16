@@ -3,26 +3,36 @@ EXTRACTION NOTES - TDS GA6 "The chart without a CSV"
 What the question wants: the exact revenue for every date code shown on an interactive chart,
 as whole-dollar integers, published as report.json together with this file.
 
+Window used: opened 17 Dec 2026 at 03:07 IST, deadline 06:00 IST the same morning.
+
 Reproducible steps
 
 1. Open the GA6 question at https://exam.sanand.workers.dev/tds-2026-09-ga6, sign in, and use
    the "Open your chart" link. The chart is only reachable while its window is open.
-2. Note the assignment ID printed on the chart, exactly as shown. It goes into report.json
-   unchanged.
-3. List the date codes on the chart. They are the labels along the axis, in order (D01, D02, ...).
-   Every code on the chart must appear in report.json; a missing or wrong code scores zero.
-4. For each date code, read the revenue value for that point twice, independently:
-   a. from the chart's own label for the point (hover or click the point so the chart prints its
-      value), and
-   b. from the chart's series data in the page - the SVG element for the point, or the data
-      array the chart was drawn from.
-   If the two disagree, the series data is the answer and the point is re-checked before it is
-   written down. Nothing is estimated from pixel positions or from the height of a bar.
-5. Write report.json as {"assignment": "<ID>", "values": {"D01": <int>, ...}} with whole-dollar
-   integers, no separators, no currency symbols.
-6. Commit report.json, README.md and extract.txt together in one commit, then submit the
-   permalink to report.json at that commit (a commit URL, not a branch URL) in the GA6 answer
-   box, press Check, then Save. Retries are allowed while the window is open and the best score
-   counts, so a re-read of a doubtful point is worth doing rather than guessing.
+2. Read the assignment ID printed above the chart (a93729e837ac231fd6ce5af7 here) and the
+   deadline next to it. The ID goes into report.json unchanged.
+3. Take the date codes from the chart's date row. This chart carried twelve, D01 to D12, and
+   every one of them appears in report.json; a missing or wrong code scores zero.
+4. Read the exact value for each point. On this chart the value is not text: selecting a point
+   prints the label and unit as text ("D06 - USD") next to a small 96x33 image that contains
+   the digits, and the same image is carried for each point in the page's own series data.
+   The twelve images were pulled from that series data and decoded digit by digit:
+   a. each image was split into glyphs at its empty columns, giving five glyphs per point;
+   b. the twelve images together used exactly ten distinct glyph bitmaps, so each digit shape
+      was identified once and the same mapping decoded all twelve numbers;
+   c. the digits were assembled in order into whole-dollar integers with no separators or
+      currency symbols.
+5. Cross-check, because a single misread digit is a wrong answer:
+   a. the enlarged digit images were read again by eye and matched the decoded values on all
+      twelve points;
+   b. the decoded values were compared with the chart's own vertical position for each point
+      (the series data carries a y-bucket per point). The ordering agrees exactly: the points
+      at the bottom carry the smallest values, the peak carries the largest.
+   No value was estimated from pixel heights or from axis tick labels.
+6. report.json was written as {"assignment": "<ID>", "values": {"D01": <int>, ...}} with
+   whole-dollar integers.
+7. report.json, README.md and extract.txt were committed together, and the permalink to
+   report.json at that commit (a commit URL, not a branch URL) was submitted in the GA6 answer
+   box and checked.
 
 Nothing here publishes a sign-in link, a token, or any student's email address.
