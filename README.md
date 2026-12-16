@@ -12,10 +12,15 @@ revenue of every date code on it, published as `report.json` in a public reposit
 
 ## How the numbers were obtained
 
-The figures exist only inside the interactive chart, so each one was read from the chart in a
-browser session and then confirmed a second way: the value the chart shows for a point was
-checked against the same point in the chart's own series data, so no number rests on reading a
-pixel off a line. Axis ticks were used as a check on magnitude, never as the source of a value.
+The chart prints a point's exact revenue as a small image of digits instead of as text, so every
+figure was decoded from those images, never estimated from the plotted line or the axis ticks.
+The twelve per-point images were read from the page's own series data, split into individual
+glyphs, and the ten distinct glyph shapes were each identified once; that mapping decoded all
+twelve five-digit values.
+
+Two independent checks agree on all twelve. A separate visual read of the enlarged images matched
+every value, and each decoded value sorts the same way as the chart's own vertical position for
+that point: the two lowest points carry the two smallest values and the peak carries the largest.
 
 ## What was submitted
 
