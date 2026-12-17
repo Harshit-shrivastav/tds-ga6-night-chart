@@ -1,38 +1,17 @@
-EXTRACTION NOTES - TDS GA6 "The chart without a CSV"
+How to reproduce this report (q-night-chart-server)
 
-What the question wants: the exact revenue for every date code shown on an interactive chart,
-as whole-dollar integers, published as report.json together with this file.
+1. Open https://exam.sanand.workers.dev/tds-2026-09-ga6 in a signed-in browser and click "Open your chart" (the link opens questionData?...&questionId=q-night-chart-server).
+2. The chart page shows an assignment ID and two weeks of dates. Read the page's inline script:
+   const {type,points}={...}
+   Each point is {label:"D01", bucket:N, image:"data:image/png;base64,..."}.
+3. Decode each point's base64 PNG. The PNG is the exact revenue for that date rendered as digits (the axis is not precise enough, so use the image).
+4. Read the digits of all twelve images. Cross-check each against its bucket: bucket should equal round(value / 5000).
+5. Write report.json:
+   {"assignment":"<the ID shown on the chart>","values":{"D01":<int>,...,"D12":<int>}}
+6. Commit report.json, README.md and extract.txt together, and submit the full-commit permalink
+   https://github.com/<user>/<repo>/commit/<40-char sha> in the question's "GitHub report permalink" box, then press "Submit and grade".
 
-Window used: opened 17 Dec 2026 at 03:07 IST, deadline 06:00 IST the same morning.
-
-Reproducible steps
-
-1. Open the GA6 question at https://exam.sanand.workers.dev/tds-2026-09-ga6, sign in, and use
-   the "Open your chart" link. The chart is only reachable while its window is open.
-2. Read the assignment ID printed above the chart (a93729e837ac231fd6ce5af7 here) and the
-   deadline next to it. The ID goes into report.json unchanged.
-3. Take the date codes from the chart's date row. This chart carried twelve, D01 to D12, and
-   every one of them appears in report.json; a missing or wrong code scores zero.
-4. Read the exact value for each point. On this chart the value is not text: selecting a point
-   prints the label and unit as text ("D06 - USD") next to a small 96x33 image that contains
-   the digits, and the same image is carried for each point in the page's own series data.
-   The twelve images were pulled from that series data and decoded digit by digit:
-   a. each image was split into glyphs at its empty columns, giving five glyphs per point;
-   b. the twelve images together used exactly ten distinct glyph bitmaps, so each digit shape
-      was identified once and the same mapping decoded all twelve numbers;
-   c. the digits were assembled in order into whole-dollar integers with no separators or
-      currency symbols.
-5. Cross-check, because a single misread digit is a wrong answer:
-   a. the enlarged digit images were read again by eye and matched the decoded values on all
-      twelve points;
-   b. the decoded values were compared with the chart's own vertical position for each point
-      (the series data carries a y-bucket per point). The ordering agrees exactly: the points
-      at the bottom carry the smallest values, the peak carries the largest.
-   No value was estimated from pixel heights or from axis tick labels.
-6. report.json was written as {"assignment": "<ID>", "values": {"D01": <int>, ...}} with
-   whole-dollar integers.
-7. report.json, README.md and extract.txt were committed together, and the permalink to
-   report.json at that commit (a commit URL, not a branch URL) was submitted in the GA6 answer
-   box and checked.
-
-Nothing here publishes a sign-in link, a token, or any student's email address.
+Notes
+- Each correct value is 1/12 of a mark; you may submit again while the chart is open.
+- Use the chart's own assignment ID for every new chart; the ID changes per chart window.
+- Do not publish sign-in links, tokens or student emails.
